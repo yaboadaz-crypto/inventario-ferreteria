@@ -1,0 +1,66 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Inventario Ferreteria</title>
+  <style>
+    body { font-family: Arial; }
+    h1 { color: blue; }
+    table, td, th { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>Inventario de la Ferreteria</h1>
+
+  Nombre: <input id="nombre"><br>
+  Cantidad: <input id="cantidad" type="number"><br>
+  Precio: <input id="precio" type="number"><br>
+  Fecha de compra: <input id="compra" type="date"><br>
+  Fecha de venta: <input id="venta" type="date"><br>
+  <button onclick="agregar()">Agregar</button>
+
+  <br><br>
+
+  <table id="tabla">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Cantidad</th>
+      <th>Precio</th>
+      <th>IVA</th>
+      <th>Total</th>
+      <th>Fecha compra</th>
+      <th>Fecha venta</th>
+    </tr>
+  </table>
+
+  <script>
+    var id = 1;
+
+    function agregar() {
+      var nombre = document.getElementById("nombre").value;
+      var cantidad = document.getElementById("cantidad").value;
+      var precio = document.getElementById("precio").value;
+      var compra = document.getElementById("compra").value;
+      var venta = document.getElementById("venta").value;
+
+      // calcular el IVA del 19%
+      var iva = precio * 0.19;
+      var total = Number(precio) + iva;
+
+      // agregar una fila nueva a la tabla
+      var fila = "<tr><td>" + id + "</td><td>" + nombre + "</td><td>" + cantidad +
+                 "</td><td>" + precio + "</td><td>" + iva + "</td><td>" + total +
+                 "</td><td>" + compra + "</td><td>" + venta + "</td></tr>";
+      document.getElementById("tabla").innerHTML += fila;
+      id = id + 1;
+
+      // avisar si el producto esta agotado
+      if (cantidad == 0) {
+        alert("El producto " + nombre + " esta agotado");
+      }
+    }
+  </script>
+
+</body>
+</html>
